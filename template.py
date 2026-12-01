@@ -21,8 +21,18 @@ with open(inputFile,"r") as input_file:
    input_file.close()
 
 # Part A
-def partA():
-   for line in lines:
-      print(line)
+class solver:
+   def __init__(self,lines:list[str]):
+      newLines:list[str] = []
+      for line in lines:
+         newLines.append(line.strip())
+      self.lines = newLines
+   def print(self):
+      for line in self.lines:
+         print(line)
+   class partA:
+      def __init__(self, solver_instance: "solver"):
+         self.solver = solver_instance
 
-partA()
+solver(lines).print()
+#solver.partA(solver(lines))
