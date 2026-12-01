@@ -3,16 +3,21 @@ import os
 import requests
 import credentials
 
-current_day = datetime.now().day # Change this to the day you want to create
+current_day = datetime.now().day
 current_year = datetime.now().year
 
 if datetime.now().hour < 5:
     current_day -= 1
 
+option = input("Time travel? (y/N)")
+if str(option).lower().strip() == "y":
+    current_year = int(input(f"Please give the desired year in the format '{current_year}': "))
+    current_day = int(input(f"Please give the desired day in the format '{current_day}': "))
+
 directory = f"{current_year}/Day {current_day}"
 python_file = directory + f"/AOC_Day{current_day}.py"
 
-def create_file(file_name):
+def create_file(file_name:str):
     try:
         created_file = open(file_name, "x")
     except:
