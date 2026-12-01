@@ -2,3 +2,5 @@ __pycache__/
 curl_command
 credentials.py
 .venv
+input
+dev_input
