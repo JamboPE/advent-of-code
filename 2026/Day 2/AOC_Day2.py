@@ -17,7 +17,7 @@ else:
    inputFile = f"{year}/Day {day}/dev_input"
 
 with open(inputFile,"r") as input_file:
-   program = input_file.read()
+   program = input_file.read().strip()
    input_file.close()
 
 # Part A
@@ -43,12 +43,48 @@ class solver:
    class partA:
       def __init__(self, solver_instance: "solver"):
          self.solver = solver_instance
-      def main(self,pattern:str) -> int:  # work out distance travelled by given set of instructions
+      def main(self,program:str) -> int:  # work out distance travelled by given set of instructions
          currentWaypoint = "r"
          distance = 0
-         for colourInstruction in pattern.strip():
+         for colourInstruction in program.strip():
             distance += self.solver.next_waypoint_distance(colourInstruction,currentWaypoint)
             currentWaypoint = colourInstruction
          return distance
 
-print(solver.partA(solver(program)).main(program))
+   class partB:
+      def __init__(self, solver_instance: "solver", currentWaypoint:str="r"):
+         self.solver = solver_instance
+         self.currentWaypoint = currentWaypoint
+      def remove_instruction(self,instruction:str) -> None:
+         #print(f"Removing {instruction} from below, current waypoint: {self.currentWaypoint}\n{self.solver.program}")
+         newProgram = ""
+         for charIndex in range(len(self.solver.program)):
+            if self.solver.program[charIndex] == instruction.lower().strip():
+               newProgram += self.solver.program[charIndex+1:]
+               break
+            newProgram += self.solver.program[charIndex]
+         if len(self.solver.program) != len(newProgram) + 1:
+            raise ValueError(f"Failed to remove '{instruction}' from program\nOld: {self.solver.program}\nNew: {newProgram}")
+         self.solver.program = newProgram
+      def furthest_distance(self) -> int:
+         furthest:list[str|int] = ["error",0]
+         for possibleInstruction in ["r","o","y","g","b","v"]:
+            possibleTravel = self.solver.next_waypoint_distance(possibleInstruction,str(self.currentWaypoint))
+            if possibleTravel > int(furthest[1]) and possibleInstruction in self.solver.program:
+               furthest = [possibleInstruction,possibleTravel]
+         if furthest[0] == "error" or furthest[1] == 0:
+            raise ValueError(f"Failed to find a next way point using the current waypoint {self.currentWaypoint} and the remaining instructions:\n{self.solver.program}")
+         else:
+            self.currentWaypoint = furthest[0]
+            self.remove_instruction(str(furthest[0]))
+            return int(furthest[1])
+
+      def main(self) -> int:  # work out the longest distance that can be travelled by the values given in a set of instructions
+         distance = 0
+         while len(self.solver.program) > 0:
+            #print(f"Current waypoint: {self.currentWaypoint}, remaining instructions: {self.solver.program}")
+            distance += self.furthest_distance()
+         return distance
+
+#print(solver.partA(solver(program)).main(program))
+print(solver.partB(solver(program)).main())
