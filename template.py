@@ -22,7 +22,7 @@ with open(inputFile,"r") as input_file:
    input_file.close()
 
 def copy_to_clipboard(value:str):
-   user = input(f"{value}\nCopy to clipboard? [Y/n]")
+   user = input(f"{value}\nCopy to clipboard? [y/N]")
    if user.lower().strip() != "y":
       print("Not copied")
    else:
@@ -33,7 +33,6 @@ def copy_to_clipboard(value:str):
       else:
          print("Answer copied to clipboard")
 
-# Part A
 class solver:
    def __init__(self,lines:list[str]):
       newLines:list[str] = []
