@@ -6,8 +6,11 @@ import pyperclip
 sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 # Get the name of the current Python file
 day = str(os.path.basename(__file__))[-4:-3]
-year = str(os.path.dirname(__file__)).split("\\")[-2]
-
+try:
+   year = str(os.path.dirname(__file__)).split("\\")[-2] # Windows file paths
+except IndexError: # lol linux moment
+   year = str(os.path.dirname(__file__)).split("/")[-2] # Linux file paths
+   
 option = input("""What input file should I use?
 0: dev_input
 1: input
