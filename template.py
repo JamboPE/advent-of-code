@@ -4,8 +4,7 @@ import sys
 import os
 import pyperclip
 sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
-# Get the name of the current Python file
-day = str(os.path.basename(__file__))[-4:-3]
+day = str(os.path.basename(__file__)).replace("AOC_Day","").replace(".py","")
 try:
    year = str(os.path.dirname(__file__)).split("\\")[-2] # Windows file paths
 except IndexError: # lol linux moment
